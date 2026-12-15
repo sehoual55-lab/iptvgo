@@ -1,0 +1,25 @@
+# IPTVGO
+
+> IPTVGO is the AI-powered streaming platform: 25,000+ live channels and 140,000+ movies & series in 4K, instant activation and every device supported. Discover the best IPTVGO subscription.
+
+## Main pages
+- [Home](https://iptvgo.store/)
+- [blog](https://iptvgo.store/blog)
+- [blog/best iptvgo subscription how to choose](https://iptvgo.store/blog/best-iptvgo-subscription-how-to-choose)
+- [blog/iptvgo installation any device](https://iptvgo.store/blog/iptvgo-installation-any-device)
+- [blog/what is iptvgo 2026 guide](https://iptvgo.store/blog/what-is-iptvgo-2026-guide)
+- [contact](https://iptvgo.store/contact)
+- [dmca](https://iptvgo.store/dmca)
+- [faq](https://iptvgo.store/faq)
+- [installation](https://iptvgo.store/installation)
+- [iptvgo france](https://iptvgo.store/iptvgo-france)
+- [iptvgo italia](https://iptvgo.store/iptvgo-italia)
+- [iptvgo uk](https://iptvgo.store/iptvgo-uk)
+- [manifest.webmanifest](https://iptvgo.store/manifest.webmanifest)
+- [privacy](https://iptvgo.store/privacy)
+- [refund](https://iptvgo.store/refund)
+- [terms](https://iptvgo.store/terms)
+
+## Optional
+- [Full details](https://iptvgo.store/llms-full.txt)
+- [Sitemap](https://iptvgo.store/sitemap.xml)
