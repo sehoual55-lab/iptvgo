@@ -4,7 +4,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Check, Minus, Plus, Crown, Sparkles } from "lucide-react";
 import {
-  plans, planFeatureKeys, calcPrice, calcFullPrice, formatPrice, connectionConfig, type Plan,
+  plans, planFeatureKeys, calcPrice, planSave, formatPrice, connectionConfig, type Plan,
 } from "@/config/pricing.config";
 import { siteConfig, buildWhatsAppLink } from "@/config/site.config";
 import type { Dictionary } from "@/i18n/dictionaries/en";
@@ -42,12 +42,11 @@ function Selector({ value, onChange, dict }: { value: number; onChange: (v: numb
 function Card({ plan, index, dict }: { plan: Plan; index: number; dict: Dictionary }) {
   const [connections, setConnections] = useState(plan.connections);
   const total = calcPrice(plan.price, connections);
-  const full = calcFullPrice(plan.price, connections);
-  const savings = Math.round((full - total) * 100) / 100;
-  const hasDiscount = connections > 1 && savings > 0;
   const sym = siteConfig.locale.currencySymbol;
+  const save = planSave(plan);
+  const tag = save > 0 ? dict.pricing.tagSave.replace("{n}", String(save)) : dict.pricing.tagTry;
 
-  const monthsLabel = (n: number) => dict.pricing.monthsTemplate.replace("{n}", String(n));
+  const monthsLabel = (n: number) => (n === 1 ? dict.pricing.monthTemplate : dict.pricing.monthsTemplate).replace("{n}", String(n));
   const bonusLabel = (n: number) => dict.pricing.bonusTemplate.replace("{n}", String(n));
   const unit = connections === 1 ? dict.pricing.connection : dict.pricing.connections;
   const durationLabel = `${monthsLabel(plan.months)}${plan.bonusMonths ? " · " + bonusLabel(plan.bonusMonths) : ""}`;
@@ -77,7 +76,10 @@ function Card({ plan, index, dict }: { plan: Plan; index: number; dict: Dictiona
       )}
 
       <div className="mb-5">
-        <h3 className="font-display text-xl font-bold text-mist">{plan.name}</h3>
+        <div className="flex items-center justify-between gap-2">
+          <h3 className="font-display text-xl font-bold text-mist">{plan.name}</h3>
+          <span className="rounded-full bg-teal/15 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-teal-300">{tag}</span>
+        </div>
         <p className="mt-1 text-sm text-mist-500">
           {monthsLabel(plan.months)}
           {plan.bonusMonths ? <span className="ml-1.5 font-medium text-teal-300">{bonusLabel(plan.bonusMonths)}</span> : null}
@@ -89,15 +91,8 @@ function Card({ plan, index, dict }: { plan: Plan; index: number; dict: Dictiona
         <span className="mb-0.5 whitespace-nowrap text-sm text-mist-500">{dict.pricing.per} {monthsLabel(plan.months)}</span>
       </div>
 
-      <div className="mb-4 flex min-h-[1.5rem] flex-wrap items-center gap-2">
-        {hasDiscount && (
-          <>
-            <span className="text-sm text-mist-600 line-through">{formatPrice(full, sym)}</span>
-            <span className="inline-flex items-center gap-1 rounded-full bg-teal/10 px-2.5 py-0.5 text-xs font-medium text-teal-300">
-              −15% · {dict.pricing.save} {formatPrice(savings, sym)}
-            </span>
-          </>
-        )}
+      <div className="mb-4 flex min-h-[1.5rem] flex-wrap items-center gap-2 text-sm text-mist-500">
+        <span><b className="text-mist">{connections}</b> {unit} · ≈ {formatPrice(total / plan.months, sym)}{dict.pricing.perMonth}</span>
       </div>
 
       <div className="mb-5">

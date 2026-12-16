@@ -33,7 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="min-h-screen font-sans">
         <script src="/wa-lang.js" defer />
-        {/* WA-ORDER */}<Script src="/wa-order.js?v=9" strategy="beforeInteractive" />{children}<Script src="/iptvgo-checkout.js" strategy="afterInteractive" /></body>
+        {/* WA-ORDER */}<Script src="/wa-order.js?v=11" strategy="beforeInteractive" />{children}<Script src="/iptvgo-checkout.js?v=2" strategy="afterInteractive" /></body>
     </html>
   );
 }

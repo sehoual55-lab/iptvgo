@@ -28,7 +28,7 @@ export async function HomePage({ lang }: { lang: Locale }) {
         organizationJsonLd(),
         websiteJsonLd(),
         faqJsonLd(dict.faq.items.slice(0, 6)),
-        productJsonLd({ name: "Gold", price: 49.99, description: dict.meta.home.description }),
+        productJsonLd({ name: "Premium", price: 99.99, description: dict.meta.home.description }),
       ]} />
       <Hero dict={dict} lang={lang} />
       <FilmScroll posters={posters} dict={dict} />

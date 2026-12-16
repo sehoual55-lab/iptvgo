@@ -8,7 +8,7 @@
  * ============================================================================
  */
 
-export type PlanId = "bronze" | "gold" | "platinum" | "exclusive";
+export type PlanId = "monthly" | "basic" | "standard" | "premium";
 
 export type Plan = {
   id: PlanId;
@@ -25,12 +25,18 @@ export type Plan = {
   highlight?: boolean;
 };
 
-export const plans: Plan[] = [
-  { id: "bronze", name: "Bronze", price: 39.99, months: 12, connections: 1, channels: "25,000+", movies: "100,000+" },
-  { id: "gold", name: "Gold", price: 49.99, months: 15, bonusMonths: 3, connections: 1, channels: "25,000+", movies: "100,000+", popular: true, highlight: true },
-  { id: "platinum", name: "Platinum", price: 59.99, months: 15, bonusMonths: 3, connections: 1, channels: "25,000+", movies: "100,000+" },
-  { id: "exclusive", name: "Exclusive", price: 84.99, months: 24, bonusMonths: 3, connections: 1, channels: "25,000+", movies: "140,000+", bestValue: true },
+export const plans: Plan[] = [   // 2026-12-16: same packs as streamly4k.com
+  { id: "monthly", name: "Monthly", price: 14.99, months: 1, connections: 1, channels: "25,000+", movies: "100,000+" },
+  { id: "basic", name: "Basic", price: 39.99, months: 3, connections: 1, channels: "25,000+", movies: "100,000+" },
+  { id: "standard", name: "Standard", price: 69.99, months: 6, connections: 1, channels: "25,000+", movies: "100,000+" },
+  { id: "premium", name: "Premium", price: 99.99, months: 12, connections: 1, channels: "25,000+", movies: "100,000+", popular: true, highlight: true },
 ];
+
+/** "TRY IT" on the 1-month plan, otherwise the saving against 12 x the monthly price (rounded down). */
+export function planSave(plan: Plan): number {
+  const m = plans[0].price * plan.months;
+  return plan.months <= 1 ? 0 : Math.floor((1 - plan.price / m) * 100);
+}
 
 /** Feature keys — labels resolved per-locale from the dictionary. */
 export const planFeatureKeys = [
@@ -52,13 +58,14 @@ export type FeatureKey = (typeof planFeatureKeys)[number];
 export const connectionConfig = {
   min: 1,
   max: 5,
-  additionalDiscount: 0.15, // each additional connection -15%
+  additionalRate: 0.5, // each additional device +50% of the plan price
 };
 
 export function calcPrice(basePrice: number, connections: number): number {
   const c = Math.max(connectionConfig.min, Math.min(connectionConfig.max, connections));
-  const additional = (c - 1) * basePrice * (1 - connectionConfig.additionalDiscount);
-  return Math.round((basePrice + additional) * 100) / 100;
+  if (c <= 1) return basePrice;
+  // same rule as streamly4k.com: +50% per extra device, rounded to .99
+  return Math.round((Math.round(basePrice * (1 + connectionConfig.additionalRate * (c - 1))) - 0.01) * 100) / 100;
 }
 
 export function calcFullPrice(basePrice: number, connections: number): number {

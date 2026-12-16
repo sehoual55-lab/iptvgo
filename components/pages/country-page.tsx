@@ -28,7 +28,7 @@ export function CountryPage({ lang }: { lang: Locale }) {
 
   return (
     <Shell dict={dict} lang={lang}>
-      <JsonLd data={[organizationJsonLd(), faqJsonLd(dict.faq.items.slice(0, 6)), productJsonLd({ name: "Gold", price: 49.99, description: c.intro })]} />
+      <JsonLd data={[organizationJsonLd(), faqJsonLd(dict.faq.items.slice(0, 6)), productJsonLd({ name: "Premium", price: 99.99, description: c.intro })]} />
 
       {/* Country hero */}
       <section className="relative flex min-h-[70svh] flex-col items-center justify-center overflow-hidden pt-28 pb-10 text-center">

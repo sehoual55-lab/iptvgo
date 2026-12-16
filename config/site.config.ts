@@ -27,8 +27,8 @@ export const siteConfig = {
   },
 
   locale: {
-    currency: "GBP",
-    currencySymbol: "£",
+    currency: "USD",
+    currencySymbol: "$",
   },
 
   // Trust / hero numbers (locale-agnostic; labels come from dictionaries)

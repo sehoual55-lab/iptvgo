@@ -11,14 +11,14 @@
   var CONFIG = {
     ENDPOINT: "https://script.google.com/macros/s/AKfycbygzbbiXDXG8IdsT-Rg36VZNOOOtRQC6uw7VEvpfRXzsYj5RO2XdXtPjGPY_sXVSFn2/exec",
     WHATSAPP: "447412820613",
-    CURRENCY: "£",
-    EXTRA_FACTOR: 0.85,   // each extra connection costs 85% of base (15% discount)
+    CURRENCY: "$",
+    EXTRA_FACTOR: 0.5,    // 2026-12-16: each extra device +50% of the plan price (streamly4k.com rule)
     CONN_MIN: 1, CONN_MAX: 5,
     PLANS: {
-      bronze:    { name:"Bronze",    months:12, bonusMonths:0, price:39.99 },
-      gold:      { name:"Gold",      months:15, bonusMonths:3, price:49.99, popular:true },
-      platinum:  { name:"Platinum",  months:15, bonusMonths:3, price:59.99 },
-      exclusive: { name:"Exclusive", months:24, bonusMonths:3, price:84.99 }
+      monthly:  { name:"Monthly",  months:1,  bonusMonths:0, price:14.99 },
+      basic:    { name:"Basic",    months:3,  bonusMonths:0, price:39.99 },
+      standard: { name:"Standard", months:6,  bonusMonths:0, price:69.99 },
+      premium:  { name:"Premium",  months:12, bonusMonths:0, price:99.99, popular:true }
     }
   };
 
@@ -125,12 +125,12 @@
   '.fs-again{display:block;margin:14px auto 0;background:none;border:none;color:#8b93a0;font-size:13px;cursor:pointer;text-decoration:underline}'+
   '@media(max-width:720px){.fs-modal{grid-template-columns:1fr;max-width:440px}.fs-sum{border-right:none;border-bottom:1px solid #171b22}.fs-plan{font-size:28px}}';
 
-  var overlay, modal, st={key:"gold",conn:1,method:null,dial:"+44",country:"GB"};
+  var overlay, modal, st={key:"premium",conn:1,method:null,dial:"+44",country:"GB"};
 
   function money(n){ return CONFIG.CURRENCY + n.toFixed(2); }
-  function plan(){ return CONFIG.PLANS[st.key]||CONFIG.PLANS.gold; }
+  function plan(){ return CONFIG.PLANS[st.key]||CONFIG.PLANS.premium; }
   function total(){ var p=plan(); var n=Math.max(CONFIG.CONN_MIN,Math.min(CONFIG.CONN_MAX,st.conn));
-    return Math.round((p.price*(1+CONFIG.EXTRA_FACTOR*(n-1)))*100)/100; }
+    return n<=1?p.price:Math.round((Math.round(p.price*(1+CONFIG.EXTRA_FACTOR*(n-1)))-0.01)*100)/100; }
   function durStr(p){ return p.months+" "+T.months; }
   function bonusStr(p){ return p.bonusMonths>0 ? ("+"+p.bonusMonths+" "+T.free) : "—"; }
 
@@ -302,7 +302,7 @@
   // textContent contains every plan name (FAQ answers, blog excerpts). That made
   // the floating button and every other contact link open the checkout modal with
   // a randomly guessed plan instead of going to WhatsApp.
-  var PLAN_RE=/\b(Bronze|Gold|Platinum|Exclusive)\b/i;
+  var PLAN_RE=/\b(Monthly|Basic|Standard|Premium)\b/i;
   var PRICING_SEL="#pricing,#packages,#plans,[data-pricing]";
   function planFromEl(a){
     var h=a.getAttribute("href")||""; try{ h=decodeURIComponent(h); }catch(e){}
