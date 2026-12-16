@@ -62,6 +62,7 @@ function Card({ plan, index, dict }: { plan: Plan; index: number; dict: Dictiona
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
+      data-conn={connections}
       transition={{ duration: 0.5, delay: index * 0.08 }}
       className={cn("relative flex flex-col rounded-3xl p-6 md:p-7", (plan.popular || plan.bestValue) && "pt-9 md:pt-10", plan.highlight ? "glass-strong glow-border shadow-glow" : "glass")}
     >
