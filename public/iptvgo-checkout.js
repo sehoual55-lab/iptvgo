@@ -12,7 +12,7 @@
     ENDPOINT: "https://script.google.com/macros/s/AKfycbygzbbiXDXG8IdsT-Rg36VZNOOOtRQC6uw7VEvpfRXzsYj5RO2XdXtPjGPY_sXVSFn2/exec",
     WHATSAPP: "447412820613",
     CURRENCY: "$",
-    EXTRA_FACTOR: 0.5,    // 2026-12-16: each extra device +50% of the plan price (streamly4k.com rule)
+    EXTRA_FACTOR: 0.9,    // 2026-12-16 (owner): each extra device 90% of the plan price, rounded to .99
     CONN_MIN: 1, CONN_MAX: 5,
     PLANS: {
       monthly:  { name:"Monthly",  months:1,  bonusMonths:0, price:14.99 },

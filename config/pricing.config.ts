@@ -58,13 +58,13 @@ export type FeatureKey = (typeof planFeatureKeys)[number];
 export const connectionConfig = {
   min: 1,
   max: 5,
-  additionalRate: 0.5, // each additional device +50% of the plan price
+  additionalRate: 0.9, // each additional device 90% of the plan price (-10%)
 };
 
 export function calcPrice(basePrice: number, connections: number): number {
   const c = Math.max(connectionConfig.min, Math.min(connectionConfig.max, connections));
   if (c <= 1) return basePrice;
-  // same rule as streamly4k.com: +50% per extra device, rounded to .99
+  // owner 2026-12-16: each extra device 90% of the plan price, rounded to .99
   return Math.round((Math.round(basePrice * (1 + connectionConfig.additionalRate * (c - 1))) - 0.01) * 100) / 100;
 }
 
