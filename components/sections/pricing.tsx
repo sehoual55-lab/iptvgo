@@ -117,9 +117,7 @@ function Card({ plan, index, dict }: { plan: Plan; index: number; dict: Dictiona
       </ul>
 
       <a
-        href={buildWhatsAppLink(orderMsg)}
-        target="_blank"
-        rel="noopener noreferrer"
+        href={`/checkout/index.html?pack=${encodeURIComponent(plan.name)}&n=${connections}`}
         className={cn(
           "mt-auto flex w-full items-center justify-center rounded-full px-6 py-3.5 font-semibold transition-all duration-300 hover:-translate-y-0.5",
           plan.highlight ? "bg-aurora text-ink-950 shadow-glow" : plan.bestValue ? "bg-teal-gradient text-ink-950" : "border border-white/10 bg-white/[0.04] text-mist hover:bg-white/10"
