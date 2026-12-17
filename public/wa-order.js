@@ -1,5 +1,5 @@
 /* wa-order.js v36 (2026-12-17, wa-only) - no checkout any more: every buy / order / plan button opens WhatsApp with
-   "Hi, I want the {Pack} plan ({price}), how can I pay?" (in the page's language). General WhatsApp links stay as they are.
+   "Hi, I want the {Pack} plan ({price}), how can I pay? (iptvgo.store)" (in the page's language). General WhatsApp links stay as they are.
    Old checkout links (/checkout/, /order ...) are rewritten to the WhatsApp link; the old checkout pages redirect to WhatsApp. */
 (function () {
   "use strict";
@@ -9,13 +9,13 @@
   /* the browser's own window.open, kept before sp-wa-lang wraps it: the order message stays in the site's language (owner, 2026-12-17) */
   var NOPEN = window.open;
   var T = {
-    en: ["Hi, I want the {p} plan{d} ({t}), how can I pay?", "Hi, I want an IPTV subscription, how can I pay?", " · {n} devices"],
-    fr: ["Bonjour, je veux le plan {p}{d} ({t}), comment je peux payer ?", "Bonjour, je veux un abonnement IPTV, comment je peux payer ?", " · {n} appareils"],
-    de: ["Hallo, ich möchte das Paket {p}{d} ({t}), wie kann ich bezahlen?", "Hallo, ich möchte ein IPTV-Abo, wie kann ich bezahlen?", " · {n} Geräte"],
-    es: ["Hola, quiero el plan {p}{d} ({t}), ¿cómo puedo pagar?", "Hola, quiero una suscripción IPTV, ¿cómo puedo pagar?", " · {n} dispositivos"],
-    it: ["Ciao, voglio il piano {p}{d} ({t}), come posso pagare?", "Ciao, voglio un abbonamento IPTV, come posso pagare?", " · {n} dispositivi"],
-    pt: ["Olá, quero o plano {p}{d} ({t}), como posso pagar?", "Olá, quero uma assinatura IPTV, como posso pagar?", " · {n} dispositivos"],
-    tr: ["Merhaba, {p} paketini{d} ({t}) istiyorum, nasıl ödeme yapabilirim?", "Merhaba, bir IPTV aboneliği istiyorum, nasıl ödeme yapabilirim?", " · {n} cihaz"],
+    en: ["Hi, I want the {p} plan{d} ({t}), how can I pay? (iptvgo.store)", "Hi, I want an IPTV subscription, how can I pay? (iptvgo.store)", " · {n} devices"],
+    fr: ["Bonjour, je veux le plan {p}{d} ({t}), comment je peux payer ? (iptvgo.store)", "Bonjour, je veux un abonnement IPTV, comment je peux payer ? (iptvgo.store)", " · {n} appareils"],
+    de: ["Hallo, ich möchte das Paket {p}{d} ({t}), wie kann ich bezahlen? (iptvgo.store)", "Hallo, ich möchte ein IPTV-Abo, wie kann ich bezahlen? (iptvgo.store)", " · {n} Geräte"],
+    es: ["Hola, quiero el plan {p}{d} ({t}), ¿cómo puedo pagar? (iptvgo.store)", "Hola, quiero una suscripción IPTV, ¿cómo puedo pagar? (iptvgo.store)", " · {n} dispositivos"],
+    it: ["Ciao, voglio il piano {p}{d} ({t}), come posso pagare? (iptvgo.store)", "Ciao, voglio un abbonamento IPTV, come posso pagare? (iptvgo.store)", " · {n} dispositivi"],
+    pt: ["Olá, quero o plano {p}{d} ({t}), como posso pagar? (iptvgo.store)", "Olá, quero uma assinatura IPTV, como posso pagar? (iptvgo.store)", " · {n} dispositivos"],
+    tr: ["Merhaba, {p} paketini{d} ({t}) istiyorum, nasıl ödeme yapabilirim? (iptvgo.store)", "Merhaba, bir IPTV aboneliği istiyorum, nasıl ödeme yapabilirim? (iptvgo.store)", " · {n} cihaz"],
     ar: ["مرحبًا، أريد باقة {p}{d} ({t})، كيف يمكنني الدفع؟", "مرحبًا، أريد اشتراك IPTV، كيف يمكنني الدفع؟", " · {n} أجهزة"]
   };
   function lang() {
