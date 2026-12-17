@@ -18,9 +18,9 @@ export const siteConfig = {
   url: "https://iptvgo.store",
 
   contact: {
-    phone: "+44 7412 820613",
-    phoneRaw: "447412820613",
-    whatsapp: "447412820613",
+    phone: "+44 7412 836986",
+    phoneRaw: "447412836986",
+    whatsapp: "447412836986",
     email: "support@iptvgo.store",
     whatsappDefaultMessage:
       "Hi IPTVGO! I'd like to know more about your subscriptions. Can you help me?",

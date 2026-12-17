@@ -10,7 +10,7 @@
 
   var CONFIG = {
     ENDPOINT: "https://script.google.com/macros/s/AKfycbygzbbiXDXG8IdsT-Rg36VZNOOOtRQC6uw7VEvpfRXzsYj5RO2XdXtPjGPY_sXVSFn2/exec",
-    WHATSAPP: "447412820613",
+    WHATSAPP: "447412836986",
     CURRENCY: "$",
     EXTRA_FACTOR: 0.9,    // 2026-12-16 (owner): each extra device 90% of the plan price, rounded to .99
     CONN_MIN: 1, CONN_MAX: 5,
