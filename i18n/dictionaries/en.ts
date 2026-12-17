@@ -186,7 +186,7 @@ export const en = {
     save: "save",
     order: "Get Started",
     footnote: "Fast, secure checkout via WhatsApp. Your details are delivered instantly after purchase.",
-    orderTemplate: "Hi IPTVGO! I'd like the {plan} plan ({duration}) with {conns} {unit} for {price}. Please send me the next steps.",
+    orderTemplate: "Hi, I want the {plan} plan{devs} ({price}), how can I pay?",
     features: {
       liveChannels: "25,000+ Live TV channels",
       moviesSeries: "Movies & series library",

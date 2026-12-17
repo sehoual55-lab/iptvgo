@@ -187,7 +187,7 @@ export const it: Dictionary = {
     save: "risparmi",
     order: "Inizia Ora",
     footnote: "Checkout rapido e sicuro via WhatsApp. I tuoi dati vengono consegnati all'istante dopo l'acquisto.",
-    orderTemplate: "Ciao IPTVGO! Vorrei il piano {plan} ({duration}) con {conns} {unit} per {price}. Inviatemi i prossimi passaggi, per favore.",
+    orderTemplate: "Ciao, voglio il piano {plan}{devs} ({price}), come posso pagare?",
     features: {
       liveChannels: "Oltre 25.000 canali TV live",
       moviesSeries: "Libreria di film e serie",

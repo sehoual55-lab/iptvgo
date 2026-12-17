@@ -187,7 +187,7 @@ export const fr: Dictionary = {
     save: "économisez",
     order: "Commencer",
     footnote: "Paiement rapide et sécurisé via WhatsApp. Vos identifiants sont livrés instantanément après l'achat.",
-    orderTemplate: "Bonjour IPTVGO ! Je souhaite la formule {plan} ({duration}) avec {conns} {unit} pour {price}. Merci de m'envoyer les prochaines étapes.",
+    orderTemplate: "Bonjour, je veux le plan {plan}{devs} ({price}), comment je peux payer ?",
     features: {
       liveChannels: "Plus de 25 000 chaînes TV en direct",
       moviesSeries: "Bibliothèque de films et séries",

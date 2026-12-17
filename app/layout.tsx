@@ -32,8 +32,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: langScript }} />
       </head>
       <body className="min-h-screen font-sans">
-        <script src="/wa-lang.js" defer />
-        {/* WA-ORDER */}<Script src="/wa-order.js?v=11" strategy="beforeInteractive" />{children}<Script src="/iptvgo-checkout.js?v=2" strategy="afterInteractive" /></body>
+        <script src="/wa-lang.js?v=2" defer />
+        {/* WA-ORDER */}<Script src="/wa-order.js?v=36" strategy="beforeInteractive" />{children}{/* wa-only 2026-12-17: checkout pop-up (/iptvgo-checkout.js) removed */}</body>
     </html>
   );
 }

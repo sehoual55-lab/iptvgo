@@ -55,6 +55,7 @@ function Card({ plan, index, dict }: { plan: Plan; index: number; dict: Dictiona
     .replace("{duration}", durationLabel)
     .replace("{conns}", String(connections))
     .replace("{unit}", unit)
+    .replace("{devs}", connections > 1 ? ` \u00b7 ${connections} ${unit}` : "")
     .replace("{price}", formatPrice(total, sym));
 
   return (
@@ -113,7 +114,9 @@ function Card({ plan, index, dict }: { plan: Plan; index: number; dict: Dictiona
       </ul>
 
       <a
-        href={`/checkout/index.html?pack=${encodeURIComponent(plan.name)}&n=${connections}`}
+        href={buildWhatsAppLink(orderMsg)} /* wa-only 2026-12-17 (owner): no checkout, the order is taken on WhatsApp */
+        target="_blank"
+        rel="noopener"
         className={cn(
           "mt-auto flex w-full items-center justify-center rounded-full px-6 py-3.5 font-semibold transition-all duration-300 hover:-translate-y-0.5",
           plan.highlight ? "bg-aurora text-ink-950 shadow-glow" : plan.bestValue ? "bg-teal-gradient text-ink-950" : "border border-white/10 bg-white/[0.04] text-mist hover:bg-white/10"
