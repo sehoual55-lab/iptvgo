@@ -15,7 +15,7 @@ export const siteConfig = {
   },
 
   domain: "iptvgo.store",
-  url: "https://iptvgo.store",
+  url: "https://www.iptvgo.store",
 
   contact: {
     phone: "+1 (661) 541-3954",
