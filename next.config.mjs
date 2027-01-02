@@ -12,6 +12,13 @@ const nextConfig = {
       { protocol: "https", hostname: "i.pravatar.cc" },
     ],
   },
+  // The blog list is public/blog/index.html (every article, newest first; the SEO Program adds new ones on top).
+  async rewrites() {
+    return { beforeFiles: [
+      { source: '/blog', destination: '/blog/index.html' },
+      { source: '/blog/', destination: '/blog/index.html' },
+    ] };
+  },
   async headers() {
     return [
       { source: "/(.*)", headers: [

@@ -39,5 +39,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entries.push({ url: `${base}${cp}`, lastModified: now, changeFrequency: "weekly", priority: 0.9 });
   }
 
+  // Articles published as static files in public/blog
+  for (const slug of ["iptv-go-complete-guide", "app-iptv-para-fire-stick-gratis", "iptv-what-is-it", "iptv-iptv-streaming-guide", "iptv-box-setup-guide"]) {
+    entries.push({ url: `${base}/blog/${slug}.html`, lastModified: new Date("2026-12-31"), changeFrequency: "monthly", priority: 0.6 });
+  }
+
   return entries;
 }
